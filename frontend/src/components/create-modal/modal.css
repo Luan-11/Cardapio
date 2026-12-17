@@ -1,7 +1,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0,0,0,0.4);
+  background-color: rgba(0, 0, 0, 0.4);
   overflow: hidden;
   height: 100vh;
   width: 100vw;
@@ -15,8 +15,9 @@
 .modal-overlay .modal-body {
   background-color: white;
   padding: 24px;
-  height: 60%;
-  width: 60%;
+  height: auto;
+  width: 90%;
+  max-width: 500px;
   border-radius: 24px;
 
   display: flex;
@@ -26,16 +27,20 @@
 }
 
 .modal-overlay .modal-body h2 {
-  font-size: 32px;
+  font-size: 28px;
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 
 .modal-overlay .modal-body .input-container {
-  width: calc(100% - 24px);
+  width: 100%;
 }
+
 .modal-overlay .modal-body input {
+  box-sizing: border-box;
   padding: 12px;
   border: 2px solid #c6c5c5c5;
-  color: rgba(0,0,0,0.9);
+  color: rgba(0, 0, 0, 0.9);
   font-size: 18px;
   line-height: 24px;
   border-radius: 12px;
@@ -44,6 +49,7 @@
 }
 
 .modal-overlay .modal-body label {
+  display: block;
   color: #242424;
   font-weight: 600;
   margin-bottom: 8px;
@@ -53,10 +59,45 @@
 .modal-overlay .modal-body .btn-secondary {
   position: initial;
   width: 100%;
-  margin-top: 32px;
+  margin-top: 24px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .modal-overlay .modal-body .btn-secondary:hover {
   background-color: #3a44f8;
   transform: scale(1);
+}
+
+.modal-overlay .modal-body .modal-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-overlay .modal-body .modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.modal-overlay .modal-body .btn-close {
+  position: static;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: #555;
+  cursor: pointer;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+.modal-overlay .modal-body .btn-close:hover {
+  color: #000;
 }

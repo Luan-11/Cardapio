@@ -44,19 +44,41 @@ export function CreateModal({closeModal}: ModalProps){
     closeModal();  
   }, [isSuccess])
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [closeModal]);
+
   return(
-    <div className="modal-overlay">
-      <div className="modal-body">
-        <h2>Cadastre um novo item no cardápio</h2>
+    <div className="modal-overlay" onClick={closeModal}>
+      <div className="modal-body" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h2>Cadastre um novo item no cardápio</h2>
+          <button 
+            type="button"
+            className="btn-close" 
+            onClick={closeModal} 
+            aria-label="fechar"
+          >
+            &times;
+          </button>
+        </div>
+        
         <form className="input-container">
           <Input label="title" value={title} updateValue={setTitle}/>
           <Input label="price" value={price} updateValue={setPrice}/>
           <Input label="image" value={image} updateValue={setImage}/>
         </form>
-        <button onClick={submit} className="btn-secondary">
+        <button onClick={submit} className="btn-secondary" disabled={isPending}>
           {isPending ? 'postando...' : 'postar'}
         </button>
       </div>
     </div>
-  )
+  );
 }
